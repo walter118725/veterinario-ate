@@ -11,6 +11,7 @@ import { CustomersService } from '../../../../core/services/customers.service';
 })
 export class CustomersComponent implements OnInit {
   customers: any[] = [];
+  pets: any[] = [];
   selectedCustomer: any = null;
   editCustomer: any = null;
 
@@ -31,7 +32,7 @@ export class CustomersComponent implements OnInit {
           this.customers = data.customers || data;
         });
         // Cierra el modal de agregar cliente
-        const modal = document.getElementById('customerModal');
+        const modal = document.getElementById('clienteModal');
         if (modal) {
           // @ts-ignore
           const bsModal = window.bootstrap.Modal.getInstance(modal);
@@ -89,25 +90,39 @@ export class CustomersComponent implements OnInit {
   }
 
   eliminarCliente(item: any) {
-    window.confirm(`¿Estás seguro de eliminar el cliente ${item.name}?`);
-    then((result: any) => {
-      if (result.isConfirmed) {
-        this.customersService.deleteCustomer(item.id).subscribe({
-          next: () => {
-            alert('Cliente eliminado exitosamente');
-            this.customersService.getCustomers().subscribe(data => {
-              this.customers = data.customers || data;
-            });
-          },
-          error: (err) => {
-            alert('Error al eliminar el cliente: ' + err.message);
-          }
-        });
-      }
-    });
+    if (window.confirm(`¿Estás seguro de eliminar el cliente ${item.name}?`)) {
+      this.customersService.deleteCustomer(item.id).subscribe({
+        next: () => {
+          alert('Cliente eliminado exitosamente');
+          this.customersService.getCustomers().subscribe(data => {
+            this.customers = data.customers || data;
+          });
+        },
+        error: (err) => {
+          alert('Error al eliminar el cliente: ' + err.message);
+        }
+      });
+    }
+  }
+
+  addPet(pet: any, form?: any) {
+    // Simulamos la creación de una mascota
+    const newId = this.pets.length + 1;
+    const newPet = { ...pet, id: newId };
+    this.pets.push(newPet);
+    
+    alert('Mascota agregada exitosamente');
+    // Cierra el modal de agregar mascota
+    const modal = document.getElementById('mascotaModal');
+    if (modal) {
+      // @ts-ignore
+      const bsModal = window.bootstrap.Modal.getInstance(modal);
+      if (bsModal) bsModal.hide();
+    }
+    if (form) {
+      form.resetForm();
+    }
   }
 }
 
-function then(callback: (result: any) => void) {
-  callback({ isConfirmed: true });
-}
+

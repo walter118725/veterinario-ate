@@ -9,12 +9,12 @@ export default [
   },
   {
     path: 'orders',
-    canActivate: [hasRoleGuard(['sales', 'admin'])],
-    loadComponent: () => import('./orders/orders'), // sales
+    canActivate: [hasRoleGuard(['veterinario', 'admin'])],
+    loadComponent: () => import('./orders/orders'), // veterinario
   },
   {
     path: 'reports',
-    canActivate: [hasRoleGuard(['manager', 'admin'])],
+    canActivate: [hasRoleGuard(['veterinario', 'admin'])],
     loadComponent: () => import('./reports/reports'),
     
   },

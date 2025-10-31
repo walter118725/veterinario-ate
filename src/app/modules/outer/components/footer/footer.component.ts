@@ -1,12 +1,22 @@
-import { Component } from '@angular/core';
+import { Component, AfterViewInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+declare var feather: any;
 
 @Component({
     selector: 'app-footer',
     standalone: true,
-    imports: [],
+    imports: [RouterLink],
     templateUrl: './footer.component.html',
     styleUrl: './footer.component.css'
 })
-export class FooterComponent {
+export class FooterComponent implements AfterViewInit {
+  currentYear = new Date().getFullYear();
 
+  ngAfterViewInit() {
+    // Initialize Feather icons after view init
+    if (typeof feather !== 'undefined') {
+      feather.replace();
+    }
+  }
 }

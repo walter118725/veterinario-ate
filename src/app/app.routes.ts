@@ -3,13 +3,18 @@ import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
-    path: '',
-    loadComponent: () => import('./shared/components/layout/layout.component').then(m => m.LayoutComponent),
-    loadChildren: () => import('./modules/outer/pages/pages.routes').then(m => m.routes),
+    path: 'login',
+    loadComponent: () => import('./auth/login').then(m => m.default),
   },
   {
     path: 'auth/login',
-    loadComponent: () => import('./auth/login'),
+    redirectTo: 'login',
+    pathMatch: 'full'
+  },
+  {
+    path: '',
+    loadComponent: () => import('./shared/components/layout/layout.component').then(m => m.LayoutComponent),
+    loadChildren: () => import('./modules/outer/pages/pages.routes').then(m => m.routes),
   },
   {
     canMatch: [authGuard],

@@ -1,55 +1,64 @@
 import { Component, OnInit } from '@angular/core';
-import { ProductsService } from '../../../../core/services/products.service';
-
 import { FormsModule } from '@angular/forms';
 
 
 @Component({
-  selector: 'app-products-tables',
+  selector: 'app-medical-tables',
   templateUrl: './tables.component.html',
   styleUrls: ['./tables.component.css'],
   imports: [FormsModule]
 })
 export class TablesComponent implements OnInit {
-  products: any[] = [];
-  selectedProduct: any = null;
-  editProduct: any = null;
+  medicalRecords: any[] = [];
+  selectedRecord: any = null;
+  editRecord: any = null;
 
-  constructor(private productsService: ProductsService) { }
+  constructor() { }
 
   ngOnInit(): void {
-    this.productsService.getProducts().subscribe(data => {
-      this.products = data.products || data;
-    });
-  }
-
-  addProduct(product: any, form?: any) {
-    this.productsService.createProduct(product).subscribe({
-      next: (data: any) => {
-        alert('Producto creado exitosamente');
-        this.productsService.getProducts().subscribe(data => {
-          this.products = data.products || data;
-        });
-        // Cierra el modal de agregar producto
-        const modal = document.getElementById('productModal');
-        if (modal) {
-          // @ts-ignore
-          const bsModal = window.bootstrap.Modal.getInstance(modal);
-          if (bsModal) bsModal.hide();
-        }
-        if (form) {
-          form.resetForm();
-        }
+    // Simulamos datos de historial médico veterinario
+    this.medicalRecords = [
+      {
+        id: 1,
+        petName: 'Max',
+        ownerName: 'Juan Pérez',
+        date: '2024-10-15',
+        diagnosis: 'Gastritis leve',
+        treatment: 'Dieta blanda y medicación'
       },
-      error: (err) => {
-        alert('Error al crear el producto: ' + err.message);
+      {
+        id: 2,
+        petName: 'Luna',
+        ownerName: 'María García',
+        date: '2024-10-20',
+        diagnosis: 'Vacunación anual',
+        treatment: 'Vacunas pentavalente y antirrábica'
       }
-    });
+    ];
   }
 
-  verProducto(item: any) {
-    this.selectedProduct = item;
-    const modal = document.getElementById('verProductoModal');
+  addMedicalRecord(record: any, form?: any) {
+    // Simulamos la creación de un nuevo historial
+    const newId = this.medicalRecords.length + 1;
+    const newRecord = { ...record, id: newId };
+    this.medicalRecords.push(newRecord);
+    
+    alert('Historial médico creado exitosamente');
+    // Cierra el modal de agregar historial
+    const modal = document.getElementById('medicalRecordModal');
+    if (modal) {
+      // @ts-ignore
+      const bsModal = window.bootstrap.Modal.getInstance(modal);
+      if (bsModal) bsModal.hide();
+    }
+    if (form) {
+      form.resetForm();
+    }
+  }
+
+  verHistorial(item: any) {
+    this.selectedRecord = item;
+    const modal = document.getElementById('verHistorialModal');
     if (modal) {
       // @ts-ignore
       const bsModal = new window.bootstrap.Modal(modal);
@@ -57,9 +66,9 @@ export class TablesComponent implements OnInit {
     }
   }
 
-  abrirEditarProducto(item: any) {
-    this.editProduct = { ...item };
-    const modal = document.getElementById('editarProductoModal');
+  abrirEditarHistorial(item: any) {
+    this.editRecord = { ...item };
+    const modal = document.getElementById('editarHistorialModal');
     if (modal) {
       // @ts-ignore
       const bsModal = new window.bootstrap.Modal(modal);
@@ -67,44 +76,31 @@ export class TablesComponent implements OnInit {
     }
   }
 
-  updateProduct(form: any) {
-    this.productsService.updateProduct(this.editProduct).subscribe({
-      next: () => {
-        alert('Producto actualizado exitosamente');
-        this.productsService.getProducts().subscribe(data => {
-          this.products = data.products || data;
-        });
-        // Cierra el modal
-        const modal = document.getElementById('editarProductoModal');
-        if (modal) {
-          // @ts-ignore
-          const bsModal = window.bootstrap.Modal.getInstance(modal);
-          bsModal.hide();
-        }
-      },
-      error: (err) => {
-        alert('Error al actualizar el producto: ' + err.message);
+  updateMedicalRecord(form: any) {
+    // Simulamos la actualización del historial
+    const index = this.medicalRecords.findIndex(record => record.id === this.editRecord.id);
+    if (index !== -1) {
+      this.medicalRecords[index] = { ...this.editRecord };
+      alert('Historial médico actualizado exitosamente');
+      
+      // Cierra el modal
+      const modal = document.getElementById('editarHistorialModal');
+      if (modal) {
+        // @ts-ignore
+        const bsModal = window.bootstrap.Modal.getInstance(modal);
+        bsModal.hide();
       }
-    });
+    }
   }
 
-  eliminarProducto(item: any) {
-    window.confirm(`¿Estás seguro de eliminar el producto ${item.name}?`);
-    then((result: any) => {
-      if (result.isConfirmed) {
-        this.productsService.deleteProduct(item.id).subscribe({
-          next: () => {
-            alert('Producto eliminado exitosamente');
-            this.productsService.getProducts().subscribe(data => {
-              this.products = data.products || data;
-            });
-          },
-          error: (err) => {
-            alert('Error al eliminar el producto: ' + err.message);
-          }
-        });
+  eliminarHistorial(item: any) {
+    if (window.confirm(`¿Estás seguro de eliminar el historial de ${item.petName}?`)) {
+      const index = this.medicalRecords.findIndex(record => record.id === item.id);
+      if (index !== -1) {
+        this.medicalRecords.splice(index, 1);
+        alert('Historial médico eliminado exitosamente');
       }
-    });
+    }
   }
 }
 

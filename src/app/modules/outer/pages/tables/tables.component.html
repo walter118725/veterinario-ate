@@ -1,33 +1,33 @@
 <div class="container myTables">
-  <h1>Mantenimiento de Productos</h1>
+  <h1>Historial Médico Veterinario</h1>
   <br/>
-  <button type="button" class="btn btn-primary text-white" data-bs-toggle="modal" data-bs-target="#productModal">Nuevo producto</button>
+  <button type="button" class="btn btn-primary text-white" data-bs-toggle="modal" data-bs-target="#medicalRecordModal">Nuevo historial médico</button>
   <br/>
   <br/>
   <table class="table">
     <thead class="table-dark">
       <tr>
-        <th scope="col">Producto</th>
-        <th scope="col">Descripción</th>
-        <th scope="col">Categoría</th>
-        <th scope="col">Precio</th>
-        <th scope="col">Stock</th>
+        <th scope="col">Mascota</th>
+        <th scope="col">Propietario</th>
+        <th scope="col">Fecha</th>
+        <th scope="col">Diagnóstico</th>
+        <th scope="col">Tratamiento</th>
         <th scope="col">Acciones</th>
       </tr>
     </thead>
     <tbody>
-      @for (item of products; track item.id) {
+      @for (item of medicalRecords; track item.id) {
         <tr>
-          <td>{{item.title}}</td>
-          <td>{{item.description}}</td>
-          <td>{{item.category}}</td>
-          <td>{{item.price}}</td>
-          <td>{{item.stock}}</td>
+          <td>{{item.petName}}</td>
+          <td>{{item.ownerName}}</td>
+          <td>{{item.date}}</td>
+          <td>{{item.diagnosis}}</td>
+          <td>{{item.treatment}}</td>
           <td>
             <div class="d-flex gap-2">
-              <button type="button" class="btn btn-primary text-white flex-grow-1" (click)="verProducto(item)">Ver</button>
-              <button type="button" class="btn btn-secondary text-white flex-grow-1" (click)="abrirEditarProducto(item)">Editar</button>
-              <button type="button" class="btn btn-danger flex-grow-1" (click)="eliminarProducto(item)">Eliminar</button>
+              <button type="button" class="btn btn-primary text-white flex-grow-1" (click)="verHistorial(item)">Ver</button>
+              <button type="button" class="btn btn-secondary text-white flex-grow-1" (click)="abrirEditarHistorial(item)">Editar</button>
+              <button type="button" class="btn btn-danger flex-grow-1" (click)="eliminarHistorial(item)">Eliminar</button>
             </div>
           </td>
         </tr>
@@ -35,30 +35,28 @@
     </tbody>
   </table>
 
-  <!-- Modal agregar producto -->
-  <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+  <!-- Modal agregar historial médico -->
+  <div class="modal fade" id="medicalRecordModal" tabindex="-1" aria-labelledby="medicalRecordModalLabel" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
-          <h1 class="modal-title fs-5" id="productModalLabel">Agregar nuevo Producto</h1>
+          <h1 class="modal-title fs-5" id="medicalRecordModalLabel">Agregar nuevo Historial Médico</h1>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <form #productForm="ngForm" (ngSubmit)="addProduct(productForm.value, productForm)">
-            <input type="text" class="form-control" placeholder="Título" name="title" ngModel>
+          <form #medicalRecordForm="ngForm" (ngSubmit)="addMedicalRecord(medicalRecordForm.value, medicalRecordForm)">
+            <input type="text" class="form-control" placeholder="Nombre de la mascota" name="petName" ngModel>
             <br>
-              <input type="text" class="form-control" placeholder="Descripción" name="description" ngModel>
+              <input type="text" class="form-control" placeholder="Nombre del propietario" name="ownerName" ngModel>
               <br>
-                <input type="text" class="form-control" placeholder="Categoría" name="category" ngModel>
+                <input type="date" class="form-control" placeholder="Fecha" name="date" ngModel>
                 <br>
-                  <input type="number" class="form-control" placeholder="Precio" name="price" ngModel>
+                  <input type="text" class="form-control" placeholder="Diagnóstico" name="diagnosis" ngModel>
                   <br>
-                    <input type="number" class="form-control" placeholder="Stock" name="stock" ngModel>
+                    <textarea class="form-control" placeholder="Tratamiento" name="treatment" ngModel rows="3"></textarea>
                     <br>
-                      <input type="url" class="form-control" placeholder="URL de la imagen" name="image" ngModel>
-                      <br>
                         <div class="d-flex justify-content-end gap-2">
-                          <button type="submit" class="btn text-white" style="background-color: #dc3545;">Agregar Producto</button>
+                          <button type="submit" class="btn text-white" style="background-color: #dc3545;">Agregar Historial</button>
                           <button type="button" class="btn text-white" style="background-color: #6c757d;" data-bs-dismiss="modal">Cerrar</button>
                         </div>
                       </form>
@@ -69,27 +67,22 @@
                 </div>
               </div>
 
-              <!-- Modal Detalles Producto -->
-              <div class="modal fade" id="verProductoModal" tabindex="-1" aria-labelledby="verProductoModalLabel" aria-hidden="true">
+              <!-- Modal Detalles Historial -->
+              <div class="modal fade" id="verHistorialModal" tabindex="-1" aria-labelledby="verHistorialModalLabel" aria-hidden="true">
                 <div class="modal-dialog">
                   <div class="modal-content">
                     <div class="modal-header">
-                      <h1 class="modal-title fs-5" id="verProductoModalLabel">Detalles del Producto</h1>
+                      <h1 class="modal-title fs-5" id="verHistorialModalLabel">Detalles del Historial Médico</h1>
                       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    @if (selectedProduct) {
+                    @if (selectedRecord) {
                       <div class="modal-body">
-                        @if (selectedProduct.image) {
-                          <div class="mb-3 text-center">
-                            <img [src]="selectedProduct.image" alt="Imagen del producto" class="img-fluid rounded" style="max-height:180px;">
-                          </div>
-                        }
                         <ul class="list-group">
-                          <li class="list-group-item"><strong>Título:</strong> {{selectedProduct.title}}</li>
-                          <li class="list-group-item"><strong>Descripción:</strong> {{selectedProduct.description}}</li>
-                          <li class="list-group-item"><strong>Categoría:</strong> {{selectedProduct.category}}</li>
-                          <li class="list-group-item"><strong>Precio:</strong> {{selectedProduct.price}}</li>
-                          <li class="list-group-item"><strong>Stock:</strong> {{selectedProduct.stock}}</li>
+                          <li class="list-group-item"><strong>Mascota:</strong> {{selectedRecord.petName}}</li>
+                          <li class="list-group-item"><strong>Propietario:</strong> {{selectedRecord.ownerName}}</li>
+                          <li class="list-group-item"><strong>Fecha:</strong> {{selectedRecord.date}}</li>
+                          <li class="list-group-item"><strong>Diagnóstico:</strong> {{selectedRecord.diagnosis}}</li>
+                          <li class="list-group-item"><strong>Tratamiento:</strong> {{selectedRecord.treatment}}</li>
                         </ul>
                       </div>
                     }
@@ -100,35 +93,32 @@
                 </div>
               </div>
 
-              <!-- Modal Editar Producto -->
-              <div class="modal fade" id="editarProductoModal" tabindex="-1" aria-labelledby="editarProductoModalLabel" aria-hidden="true">
+              <!-- Modal Editar Historial -->
+              <div class="modal fade" id="editarHistorialModal" tabindex="-1" aria-labelledby="editarHistorialModalLabel" aria-hidden="true">
                 <div class="modal-dialog">
                   <div class="modal-content">
                     <div class="modal-header">
-                      <h1 class="modal-title fs-5" id="editarProductoModalLabel">Editar Producto</h1>
+                      <h1 class="modal-title fs-5" id="editarHistorialModalLabel">Editar Historial Médico</h1>
                       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      @if (editProduct) {
-                        <form #editForm="ngForm" (ngSubmit)="updateProduct(editForm)">
-                          <label for="editTitle" class="form-label"><strong>Título:</strong></label>
-                          <input id="editTitle" type="text" class="form-control" placeholder="Título" name="title" [(ngModel)]="editProduct.title">
+                      @if (editRecord) {
+                        <form #editForm="ngForm" (ngSubmit)="updateMedicalRecord(editForm)">
+                          <label for="editPetName" class="form-label"><strong>Mascota:</strong></label>
+                          <input id="editPetName" type="text" class="form-control" placeholder="Nombre de la mascota" name="petName" [(ngModel)]="editRecord.petName">
                           <br>
-                            <label for="editDescription" class="form-label"><strong>Descripción:</strong></label>
-                            <input id="editDescription" type="text" class="form-control" placeholder="Descripción" name="description" [(ngModel)]="editProduct.description">
+                            <label for="editOwnerName" class="form-label"><strong>Propietario:</strong></label>
+                            <input id="editOwnerName" type="text" class="form-control" placeholder="Nombre del propietario" name="ownerName" [(ngModel)]="editRecord.ownerName">
                             <br>
-                              <label for="editCategory" class="form-label"><strong>Categoría:</strong></label>
-                              <input id="editCategory" type="text" class="form-control" placeholder="Categoría" name="category" [(ngModel)]="editProduct.category">
+                              <label for="editDate" class="form-label"><strong>Fecha:</strong></label>
+                              <input id="editDate" type="date" class="form-control" name="date" [(ngModel)]="editRecord.date">
                               <br>
-                                <label for="editPrice" class="form-label"><strong>Precio:</strong></label>
-                                <input id="editPrice" type="number" class="form-control" placeholder="Precio" name="price" [(ngModel)]="editProduct.price">
+                                <label for="editDiagnosis" class="form-label"><strong>Diagnóstico:</strong></label>
+                                <input id="editDiagnosis" type="text" class="form-control" placeholder="Diagnóstico" name="diagnosis" [(ngModel)]="editRecord.diagnosis">
                                 <br>
-                                  <label for="editStock" class="form-label"><strong>Stock:</strong></label>
-                                  <input id="editStock" type="number" class="form-control" placeholder="Stock" name="stock" [(ngModel)]="editProduct.stock">
+                                  <label for="editTreatment" class="form-label"><strong>Tratamiento:</strong></label>
+                                  <textarea id="editTreatment" class="form-control" placeholder="Tratamiento" name="treatment" [(ngModel)]="editRecord.treatment" rows="3"></textarea>
                                   <br>
-                                    <label for="editImage" class="form-label"><strong>URL de la imagen:</strong></label>
-                                    <input id="editImage" type="url" class="form-control" placeholder="URL de la imagen" name="image" [(ngModel)]="editProduct.image">
-                                    <br>
                                       <div class="d-flex justify-content-end gap-2">
                                         <button type="submit" class="btn text-white" style="background-color: #6f42c1;">Guardar Cambios</button>
                                         <button type="button" class="btn text-white" style="background-color: #6c757d;" data-bs-dismiss="modal">Cerrar</button>

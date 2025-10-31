@@ -1,41 +1,166 @@
 <main>
-  <section class="py-5 text-center container">
-    <div class="row py-lg-5">
-      <div class="col-lg-6 col-md-8 mx-auto">
-        <h1 class="fw-light">Album example</h1>
-        <p class="lead text-muted">Something short and leading about the collection below—its contents, the creator, etc. Make it short and sweet, but not too short so folks don’t simply skip over it entirely.</p>
-        <p>
-          <a href="#" class="btn btn-primary my-2">Main call to action</a>
-          <a href="#" class="btn btn-secondary my-2">Secondary action</a>
-        </p>
+  <!-- Hero Section -->
+  <section class="hero-section bg-gradient-primary text-white py-5">
+    <div class="container">
+      <div class="row py-5 text-center">
+        <div class="col-lg-8 col-md-10 mx-auto animate-fade-in">
+          <span class="veterinary-icon extra-large text-warning mb-4 d-block">🏥</span>
+          <h1 class="display-4 fw-bold mb-4">Nuestros Servicios Veterinarios</h1>
+          <p class="lead mb-5 fs-5">Cuidado profesional y especializado para tu mascota. Desde consultas preventivas hasta tratamientos especializados con la mejor tecnología.</p>
+          <div class="d-flex gap-4 justify-content-center flex-wrap">
+            <a routerLink="/auth/login" class="btn btn-modern btn-light btn-lg d-flex align-items-center px-5 text-primary fw-bold">
+              <span class="veterinary-icon me-3 large">📅</span>
+              <span>Agendar Cita</span>
+            </a>
+            <a href="tel:+1555123456" class="btn btn-modern btn-outline-light btn-lg d-flex align-items-center px-5">
+              <span class="veterinary-icon me-3 large">📞</span>
+              <span>Emergencias 24/7</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="album py-5 bg-light">
+  <!-- Filter Section -->
+  <section class="filter-section py-4 bg-white shadow-sm">
     <div class="container">
-      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <h5 class="mb-0 d-flex align-items-center">
+            <span class="veterinary-icon me-2 text-primary">🔍</span>
+            Filtrar Servicios
+          </h5>
+        </div>
+        <div class="col-md-6">
+          <div class="btn-group w-100" role="group">
+            <button class="btn btn-outline-primary active">
+              <span class="veterinary-icon me-2">🩺</span>Todos
+            </button>
+            <button class="btn btn-outline-primary">
+              <span class="veterinary-icon me-2">�</span>Preventivo
+            </button>
+            <button class="btn btn-outline-primary">
+              <span class="veterinary-icon me-2">🔬</span>Diagnóstico
+            </button>
+            <button class="btn btn-outline-primary">
+              <span class="veterinary-icon me-2">⚕️</span>Cirugía
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="services-grid py-5">
+    <div class="container">
+      <div class="row g-4">
         @for (item of products; track item.id) {
-        <div class="col">
-          <div class="card shadow-sm">
-            <img class="card-img-top" [src]="item.images[0]" alt="{{item.thumbnail}}">
-            <div class="card-body">
-              <h5 class="card-title">{{item.title}}</h5>
-              <p class="card-text">{{item.description}}</p>
-              <h6 class="card-subtitle mb-2 text-muted">Price: US$ {{item.price}}</h6>
-              <div class="d-flex justify-content-between align-items-center">
-                <div class="btn-group">
-                  <button type="button" class="btn btn-sm btn-outline-secondary">View</button>
-                  <button type="button" class="btn btn-sm btn-outline-secondary">Edit</button>
+        <div class="col-lg-4 col-md-6">
+          <div class="modern-card service-card h-100 animate-scale-in">
+            <div class="service-image-container position-relative overflow-hidden">
+              <img class="service-image" [src]="item.images[0]" alt="{{item.thumbnail}}">
+              <div class="service-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                <div class="text-center">
+                  <span class="veterinary-icon extra-large text-white mb-3 d-block">🩺</span>
+                  <button class="btn btn-modern btn-light text-primary fw-bold">
+                    <span class="veterinary-icon me-2">👁️</span>Ver Detalles
+                  </button>
                 </div>
-                <small class="text-muted">9 mins</small>
+              </div>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="service-header mb-3">
+                <h5 class="card-title fw-bold text-dark d-flex align-items-center">
+                  <span class="veterinary-icon me-2 text-primary large">🩺</span>
+                  <span>{{item.title}}</span>
+                </h5>
+                <div class="service-category mb-2">
+                  <span class="badge bg-primary rounded-pill">
+                    <span class="veterinary-icon me-1">🏷️</span>
+                    {{item.category}}
+                  </span>
+                </div>
+              </div>
+              
+              <p class="card-text flex-grow-1 text-muted lh-lg">{{item.description}}</p>
+              
+              <div class="service-features mb-3">
+                <div class="row g-2">
+                  <div class="col-6">
+                    <div class="feature-item d-flex align-items-center">
+                      <span class="veterinary-icon me-2 text-success">⏱️</span>
+                      <small class="text-muted">30-45 min</small>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="feature-item d-flex align-items-center">
+                      <span class="veterinary-icon me-2 text-info">⭐</span>
+                      <small class="text-muted">5.0 rating</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="service-price-section mb-4">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <h6 class="text-success fw-bold mb-0 d-flex align-items-center">
+                      <span class="veterinary-icon me-2">💰</span>
+                      <span>Desde ${{item.price}}</span>
+                    </h6>
+                    <small class="text-muted">Precio incluye consulta</small>
+                  </div>
+                  <div class="rating-stars">
+                    <span class="veterinary-icon text-warning">⭐</span>
+                    <span class="veterinary-icon text-warning">⭐</span>
+                    <span class="veterinary-icon text-warning">⭐</span>
+                    <span class="veterinary-icon text-warning">⭐</span>
+                    <span class="veterinary-icon text-warning">⭐</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="service-actions mt-auto">
+                <div class="d-grid gap-2">
+                  <a [routerLink]="['/gallery', item.category, item.id]" 
+                     class="btn btn-modern btn-outline-primary d-flex align-items-center justify-content-center">
+                    <span class="veterinary-icon me-2">�</span>
+                    <span>Información Completa</span>
+                  </a>
+                  <a routerLink="/auth/login" 
+                     class="btn btn-modern btn-primary d-flex align-items-center justify-content-center">
+                    <span class="veterinary-icon me-2">📅</span>
+                    <span>Agendar Cita Ahora</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
         </div>
         }
       </div>
+      
+      <!-- CTA Section -->
+      <div class="row mt-5">
+        <div class="col-12 text-center">
+          <div class="modern-card p-5 bg-gradient-light">
+            <span class="veterinary-icon extra-large text-primary mb-4 d-block">❤️</span>
+            <h3 class="fw-bold mb-3">¿No encuentras el servicio que necesitas?</h3>
+            <p class="text-muted mb-4">Contáctanos directamente y te ayudaremos a encontrar la mejor solución para tu mascota</p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+              <a href="tel:+1555123456" class="btn btn-modern btn-primary btn-lg">
+                <span class="veterinary-icon me-2">📞</span>Llamar Ahora
+              </a>
+              <a href="mailto:info@petcare.com" class="btn btn-modern btn-outline-primary btn-lg">
+                <span class="veterinary-icon me-2">✉️</span>Enviar Email
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
 </main>

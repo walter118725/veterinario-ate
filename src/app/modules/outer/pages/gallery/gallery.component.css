@@ -1,0 +1,225 @@
+/* Gallery Component Styles */
+
+/* Hero Section */
+.hero-section {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="30" r="1.5" fill="rgba(255,255,255,0.08)"/></svg>');
+  animation: float 30s infinite linear;
+}
+
+/* Filter Section */
+.filter-section {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Service Cards */
+.service-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  background: white;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12) !important;
+}
+
+.service-image-container {
+  position: relative;
+  height: 220px;
+  border-radius: 20px 20px 0 0;
+}
+
+.service-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-image {
+  transform: scale(1.05);
+}
+
+.service-overlay {
+  background: linear-gradient(45deg, rgba(0, 123, 255, 0.9), rgba(0, 86, 179, 0.9));
+  opacity: 0;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(2px);
+}
+
+.service-card:hover .service-overlay {
+  opacity: 1;
+}
+
+.service-price {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 15px;
+  display: inline-block;
+}
+
+.service-price h6 {
+  margin: 0;
+  color: white !important;
+}
+
+/* Hero section enhancements */
+.py-lg-5 {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+
+.display-4 {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button enhancements */
+.btn-group .btn {
+  transition: all 0.3s ease;
+}
+
+.btn-group .btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Card body improvements */
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.card-text {
+  color: #6c757d;
+  line-height: 1.6;
+}
+
+/* Rating stars */
+.rating {
+  color: #ffc107;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Availability badge */
+.availability-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 123, 255, 0.9);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.availability-badge.emergency {
+  background: rgba(220, 53, 69, 0.9);
+}
+
+.availability-badge.appointment {
+  background: rgba(255, 193, 7, 0.9);
+  color: #212529;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .service-card:hover {
+    transform: none;
+  }
+  
+  .display-4 {
+    font-size: 2rem;
+  }
+  
+  .btn-lg {
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+  }
+}
+
+/* Animation for cards appearing */
+.col {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.col:nth-child(1) { animation-delay: 0.1s; }
+.col:nth-child(2) { animation-delay: 0.2s; }
+.col:nth-child(3) { animation-delay: 0.3s; }
+.col:nth-child(4) { animation-delay: 0.4s; }
+.col:nth-child(5) { animation-delay: 0.5s; }
+.col:nth-child(6) { animation-delay: 0.6s; }
+.col:nth-child(7) { animation-delay: 0.7s; }
+.col:nth-child(8) { animation-delay: 0.8s; }
+.col:nth-child(9) { animation-delay: 0.9s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Service category colors */
+.service-card[data-category="consultas"] .card-title {
+  color: #007bff;
+}
+
+.service-card[data-category="vacunacion"] .card-title {
+  color: #28a745;
+}
+
+.service-card[data-category="cirugia"] .card-title {
+  color: #dc3545;
+}
+
+.service-card[data-category="emergencias"] .card-title {
+  color: #fd7e14;
+}
+
+.service-card[data-category="odontologia"] .card-title {
+  color: #6f42c1;
+}
+
+.service-card[data-category="diagnostico"] .card-title {
+  color: #17a2b8;
+}
+
+.service-card[data-category="grooming"] .card-title {
+  color: #e83e8c;
+}
+
+.service-card[data-category="hospitalizacion"] .card-title {
+  color: #6c757d;
+}
+
+.service-card[data-category="nutricion"] .card-title {
+  color: #20c997;
+}

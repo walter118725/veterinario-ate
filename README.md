@@ -1,27 +1,72 @@
-# AngularCourse
+# 🏥 Clínica Veterinaria PetCare
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.9.
+Sistema web completo para la gestión de una clínica veterinaria desarrollado con Angular 19.
 
-## Development server
+## 🚀 Características
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- **Sistema de autenticación** con roles (Admin, Veterinario, Enfermero, Recepcionista)
+- **Gestión de clientes y mascotas** con CRUD completo
+- **Catálogo de servicios veterinarios** (consultas, cirugías, vacunación, emergencias)
+- **Historial médico** de pacientes
+- **Dashboard administrativo** con reportes y estadísticas
+- **Diseño responsive** con Bootstrap 5
+- **Server-Side Rendering (SSR)** para mejor SEO
+- **Arquitectura modular** con lazy loading
 
-## Code scaffolding
+## 🛠️ Tecnologías
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Angular 19
+- TypeScript
+- Bootstrap 5.3.3
+- Feather Icons
+- Angular SSR
+- RxJS
 
-## Build
+## 📋 Instalación
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```bash
+# Clonar el repositorio
+git clone [repository-url]
 
-## Running unit tests
+# Instalar dependencias
+npm install
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+# Iniciar servidor de desarrollo
+ng serve
 
-## Running end-to-end tests
+# Navegar a http://localhost:4200
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## 🔑 Usuarios de Prueba
 
-## Further help
+- **Admin**: admin@petcare.com
+- **Veterinario**: maria@petcare.com / carlos@petcare.com
+- **Enfermero**: ana@petcare.com
+- **Recepcionista**: luis@petcare.com
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 📁 Estructura del Proyecto
+
+```
+src/
+├── app/
+│   ├── auth/           # Sistema de autenticación
+│   ├── core/           # Servicios y guards
+│   ├── modules/
+│   │   ├── outer/      # Páginas públicas
+│   │   └── inner/      # Panel administrativo
+│   └── shared/         # Componentes compartidos
+```
+
+## 🚀 Compilación
+
+```bash
+# Desarrollo
+ng build
+
+# Producción
+ng build --configuration production
+```
+
+## 📄 Licencia
+
+© 2025 Clínica Veterinaria PetCare. Todos los derechos reservados.

@@ -1,15 +1,21 @@
-import { Component, OnInit } from '@angular/core';
-import {NgClass, NgStyle} from '@angular/common';
-import {FormsModule} from '@angular/forms';
+import { Component, AfterViewInit } from '@angular/core';
+
+declare var feather: any;
 
 @Component({
   selector: 'app-directives',
-  imports: [NgClass, NgStyle, FormsModule],
+  imports: [],
   templateUrl: './directives.component.html',
   styleUrl: './directives.component.css'
 })
 
-export class DirectivesComponent {
+export class DirectivesComponent implements AfterViewInit {
+
+  ngAfterViewInit() {
+    if (typeof feather !== 'undefined') {
+      feather.replace();
+    }
+  }
 
   toggleButtonStyle() {
     throw new Error('Method not implemented.');

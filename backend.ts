@@ -1,4 +1,4 @@
-export type UserRole = 'admin' | 'sales' | 'manager' | 'customer';
+export type UserRole = 'admin' | 'veterinario' | 'enfermero' | 'recepcionista';
 
 export interface User {
   id: number;
@@ -10,32 +10,32 @@ export interface User {
 export const users: User[] = [
   {
     id: 1,
-    name: 'Admin',
+    name: 'Dr. Admin Veterinario',
     roles: ['admin'],
-    email: 'admin@miempresa.com',
+    email: 'admin@petcare.com',
   },
   {
     id: 2,
-    name: 'Bob',
-    roles: ['sales', 'manager'],
-    email: 'bob@miempresa.com',
+    name: 'Dr. María González',
+    roles: ['veterinario'],
+    email: 'maria@petcare.com',
   },
   {
     id: 3,
-    name: 'Charlie',
-    roles: ['manager'],
-    email: 'charlie@miempresa.com',
+    name: 'Dr. Carlos Rodríguez',
+    roles: ['veterinario'],
+    email: 'carlos@petcare.com',
   },
   {
     id: 4,
-    name: 'David',
-    roles: ['sales'],
-    email: 'david@miempresa.com',
+    name: 'Ana López - Enfermera',
+    roles: ['enfermero'],
+    email: 'ana@petcare.com',
   },
   {
     id: 5,
-    name: 'many',
-    roles: ['customer'],
-    email: 'customer@gmail.com',
+    name: 'Luis Morales - Recepción',
+    roles: ['recepcionista'],
+    email: 'luis@petcare.com',
   }
 ];
